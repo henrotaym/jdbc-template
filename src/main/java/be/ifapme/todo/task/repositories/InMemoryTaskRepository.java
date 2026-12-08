@@ -13,7 +13,7 @@ public class InMemoryTaskRepository implements TaskRepository {
     }
 
     public boolean markAsDone(int id) {
-        Task task = this.tasks.get(id - 1);
+        Task task = this.findOne(id);
         if (task == null) {
             return false;
         }
@@ -28,7 +28,7 @@ public class InMemoryTaskRepository implements TaskRepository {
     }
 
     public boolean rename(int id, String name) {
-        Task task = this.tasks.get(id - 1);
+        Task task = this.findOne(id);
         if (task == null) {
             return false;
         }
